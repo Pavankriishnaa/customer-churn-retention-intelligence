@@ -1,14 +1,17 @@
 # Customer churn prediction and retention intelligence
 
-**[Open the live dashboard](https://pavankriishnaa-churn-intelligence.streamlit.app/)** · [Deployment guide](docs/community_cloud.md)
+[![GitHub Actions](https://github.com/Pavankriishnaa/customer-churn-retention-intelligence/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Pavankriishnaa/customer-churn-retention-intelligence/actions/workflows/tests.yml)
+[![Open Streamlit demo](https://img.shields.io/badge/Streamlit-Open_demo-B42332?logo=streamlit&logoColor=white)](https://pavankriishnaa-churn-intelligence.streamlit.app/)
 
-Try **Individual Customer Prediction** and select **Score and explain** to see the default example. On narrow screens, open the sidebar with the arrows at the top left. Use synthetic data only for uploads.
+**Which 100 customers should a telecom team contact first?** Ranking flagged accounts by churn probability times monthly charges placed **84 historical churners in the first 100**. Across the full holdout, 374 of 1,409 customers churned (26.54%). The ranking measures targeting accuracy. A campaign would need to establish actual retention and savings.
 
-**Which customers should a telecom team review if it can contact only 100?** This project uses historical churn, monthly charges and service information to rank accounts, explain individual predictions and estimate the billing exposed to churn.
+| Held-out XGBoost results | ROC-AUC | Average precision | Recall | Precision |
+|---|---:|---:|---:|---:|
+| 0.23 cutoff, 655 flagged | 0.860 | 0.694 | 85.83% | 49.01% |
 
-The XGBoost model flagged **321 of 374 churners** in a 1,409-account evaluation cohort. Among the 655 flagged accounts, the first 100 ranked by expected billing loss included **84 historical churners**. That is 84% precision at 100 and 22.46% coverage of evaluation churners. No retention campaign was run.
+**[Open the live dashboard](https://pavankriishnaa-churn-intelligence.streamlit.app/)** and choose **Individual Customer Prediction** then **Score and explain** for a sample SHAP explanation. On mobile, open the sidebar at the top left. Upload synthetic data only.
 
-[Business findings](reports/business_insights.md) · [Technical report](reports/technical_report.md) · [Model card](docs/model_card.md) · [Run the application](docs/deployment.md) · [Interview guide](docs/interview.md)
+[Business findings](reports/business_insights.md) / [Technical report](reports/technical_report.md) / [Model card](docs/model_card.md) / [Run locally](#run-locally)
 
 ![Streamlit dashboard showing eight evaluation metrics and risk distribution](reports/figures/dashboard_overview_review.png)
 
@@ -23,6 +26,8 @@ The [IBM Telco sample](https://github.com/IBM/telco-customer-churn-on-icp4d/blob
 A deterministic split within each outcome class reserved 1,409 accounts. Exploration, statistical comparisons, feature development and five-fold model selection used 5,634 development accounts. Each training fold learned its own preprocessing. PostgreSQL aggregates were reconciled with Pandas. The frozen model and threshold were evaluated on the reserved accounts before explanation and reporting.
 
 ## System architecture
+
+The [public demo](docs/community_cloud.md) runs scoring and explanations in one Streamlit process. It rebuilds the model from the development split of the verified IBM sample. The diagram shows the separate local deployment with FastAPI and MLflow.
 
 [Open the architecture diagram as a PNG](reports/figures/system_architecture.png)
 
@@ -143,9 +148,7 @@ Send the 19 predictors without identifiers or outcomes. Invalid inputs return 42
 
 ## Verification, limitations and next steps
 
-- **Verified locally** · 79 tests and 43 subtests passed. Chrome checks covered all ten sections in standalone mode on Windows and Linux. Docker Compose ran the original two services and reproduced all 1,409 holdout decisions. [GitHub Actions run 50437166439](https://github.com/Pavankriishnaa/customer-churn-retention-intelligence/actions/runs/50437166439) verified the earlier Docker security update. The standalone demo runs on Streamlit Community Cloud. See the [production audit](FINAL_PROJECT_AUDIT.md) for open image security findings.
+- **Verification** / [GitHub Actions](https://github.com/Pavankriishnaa/customer-churn-retention-intelligence/actions/workflows/tests.yml) runs regression and Docker checks. Local Compose reproduced all 1,409 held-out decisions. The standalone dashboard is hosted on Streamlit Community Cloud. See the [production audit](FINAL_PROJECT_AUDIT.md) for open container security findings.
 - **Time and calibration** · A historical split cannot validate a future scoring date. In the 0.20–0.30 score band, predicted risk averaged 25.02% against 17.65% observed. Define a prospective horizon and audit calibration on fresh cohorts.
 - **Customer impact** · The false-positive rate was 51.49% for seniors and 29.41% for non-seniors. Review contact burden and opt-outs before a randomized trial. Measure incremental retention and margin.
-- **Operations** · Use only trusted release files on loopback. Require access controls and a separate deployment review before public use. [Monitoring plan](reports/mlops.md)
-
-[Resume materials](docs/resume.md) · [Final review](reports/final_review.md) · [Project record](PROJECT_PROGRESS.md)
+- **Operations** · Use only trusted release files on loopback. Require access controls and a separate deployment review before exposing the API. [Monitoring plan](reports/mlops.md)

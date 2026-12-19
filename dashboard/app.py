@@ -14,6 +14,41 @@ PAGES = ["Executive Overview", "Customer Analytics", "Churn Analysis", "Statisti
          "Explainable AI", "Revenue Risk Analysis", "Retention Recommendations"]
 TEAL, BLUE, GOLD, RED = "#087F74", "#376BB1", "#D28A22", "#BF495B"
 COLORS = dict(zip(BANDS, [TEAL, BLUE, GOLD, RED]))
+
+
+# Keep machine-readable names in API requests, model inputs and CSV exports.
+LABELS = {
+    "gender": "Gender", "SeniorCitizen": "Senior citizen", "PhoneService": "Phone service",
+    "MultipleLines": "Multiple phone lines", "InternetService": "Internet service",
+    "PaperlessBilling": "Paperless billing", "PaymentMethod": "Payment method",
+    "OnlineSecurity": "Online security", "OnlineBackup": "Online backup",
+    "DeviceProtection": "Device protection", "TechSupport": "Technical support",
+    "StreamingTV": "Streaming TV", "StreamingMovies": "Streaming movies",
+    "MonthlyCharges": "Monthly charges", "TotalCharges": "Total charges",
+    "tenure": "Tenure (months)", "ServiceCount": "Service count",
+    "HistoricalMonthly": "Past monthly average", "TenureBand": "Tenure band",
+    "SpendBand": "Spending band", "EarlyFlexible": "First year, monthly plan",
+    "HasProtection": "Security or protection", "risk": "Risk level",
+    "tpr": "True positive rate", "fpr": "False positive rate", "n": "Accounts",
+    "fpr_low": "FPR lower bound", "fpr_high": "FPR upper bound",
+    "holm_p": "Holm-adjusted p", "reject_05": "Reject at 5%", "p": "p-value",
+    "high_or_critical": "High or critical", "expected_loss": "Expected loss",
+}
+
+
+def label_for(key):
+    return LABELS.get(key, key.replace("_", " ").capitalize())
+
+
+def show_table(frame):
+    if "field" in frame:
+        frame = frame.assign(field=frame.field.map(label_for))
+    if "drivers" in frame:
+        frame = frame.assign(drivers=frame.drivers.map(
+            lambda value: ", ".join(label_for(k) for k in value.split(", "))))
+    st.dataframe(frame, hide_index=True, column_config={k: label_for(k) for k in frame})
+
+
 def kpis(pairs):
     for col, (label, value) in zip(st.columns(len(pairs)), pairs):
         col.metric(label, value)
@@ -34,12 +69,18 @@ def download(frame, name):
 
 
 def bars(frame, x, y, label, horizontal=False):
+    if x == "feature":
+        frame = frame.assign(feature=frame.feature.map(label_for))
     args = dict(color="risk", color_discrete_map=COLORS) if x == "risk" else dict(color_discrete_sequence=[TEAL])
     fmt = {"churn_rate": ".1%", "expected_loss": ",.2f", "mean_abs_shap": ".3f"}
     fig = px.bar(frame, x=y if horizontal else x, y=x if horizontal else y,
                  orientation="h" if horizontal else "v", text_auto=fmt.get(y, True),
                  labels={x:"", y:label}, **args)
     fig.update_layout(showlegend=False)
+    fig.update_traces(textangle=0)
+    if y == "expected_loss" and x == "risk":
+        fig.update_traces(textposition="outside", cliponaxis=False, texttemplate="%{y:,.0f}")
+        fig.update_yaxes(range=[0, max(1, frame[y].max() * 1.18)])
     if y == "churn_rate":
         fig.update_yaxes(tickformat=".0%")
     chart(fig, 430 if horizontal else 350)
@@ -47,16 +88,19 @@ def bars(frame, x, y, label, horizontal=False):
 
 def effects(frame, y):
     top = frame.loc[frame[y].abs().nlargest(12).index].sort_values(y)
+    top = top.assign(feature=top.feature.map(label_for))
     fig = px.bar(top, y="feature", x=y, orientation="h", labels={"feature":"", y:"Log odds"})
     fig.update_traces(marker_color=[RED if v > 0 else TEAL for v in top[y]])
     chart(fig, 400)
 
 
 def individual(data, api):
-    st.caption("Defaults use one historical example. No customer key or churn outcome is submitted.")
+    st.caption("Try the prefilled example or edit the fields, then select Score and explain below.")
     def choose(k):
         choices = list(data[k].drop_duplicates())
-        return st.selectbox(k, choices)
+        if k == "SeniorCitizen":
+            return st.selectbox(label_for(k), choices, format_func=lambda v: "Yes" if v else "No")
+        return st.selectbox(label_for(k), choices)
     with st.container(border=True):
         a, b, c = st.columns(3)
         with a:
@@ -75,12 +119,12 @@ def individual(data, api):
             st.markdown("**Services**")
             values["PhoneService"] = choose("PhoneService")
             values["MultipleLines"] = ("No phone service" if values["PhoneService"] == "No"
-                                       else st.selectbox("MultipleLines", ["No","Yes"],
+                                       else st.selectbox(label_for("MultipleLines"), ["No","Yes"],
                                             index=int(data.MultipleLines.iloc[0]=="Yes")))
             values["InternetService"] = choose("InternetService")
             for k in ADDONS:
                 values[k] = ("No internet service" if values["InternetService"] == "No" else
-                             "Yes" if st.checkbox(k, value=data[k].iloc[0]=="Yes") else "No")
+                             "Yes" if st.checkbox(label_for(k), value=data[k].iloc[0]=="Yes") else "No")
     if st.button("Score and explain", type="primary"):
         r = api("explain", values)
         kpis([("Churn score", f"{r['churn_probability']:.2%}"), ("Risk", r["risk_category"]),
@@ -99,7 +143,7 @@ def batch(api):
     if file and st.button("Score batch", type="primary"):
         rows = parse_csv(file.getvalue().decode("utf-8-sig"), INPUTS)
         output = results(api("predict/batch", {"customers": rows}))
-        st.dataframe(output, hide_index=True)
+        show_table(output)
         download(output, "batch_predictions")
 
 
@@ -166,28 +210,28 @@ def main(api=api, snapshot=snapshot, *, demo=False):
             st.caption("Monthly charges proxy recurring billing. Expected loss assumes one full bill at risk. The forecast horizon is unverified.")
             download(risk, "risk_overview")
         elif page in (PAGES[1], PAGES[2]):
-            field = st.selectbox("Compare by", ["Contract","PaymentMethod","InternetService","TechSupport","Tenure band"])
+            field = st.selectbox("Compare by", ["Contract","PaymentMethod","InternetService","TechSupport","Tenure band"], format_func=label_for)
             data = data.copy()
             data["Tenure band"] = pd.cut(data.tenure, [-1,12,24,48,float("inf")],
                                          labels=["0–12","13–24","25–48","49+"])
             report = segment(data, field)
             measure = "accounts" if page == PAGES[1] else "churn_rate"
             bars(report, field, measure, "Accounts" if measure=="accounts" else "Observed churn share")
-            st.dataframe(report, hide_index=True)
+            show_table(report)
             st.caption("Rates use the accounts in each segment. Small segments can have unstable rates.")
             download(report, "segment_report")
         elif page == PAGES[8]:
             st.write("Expected loss is score × monthly charge. It is an illustrative one-month estimate.")
-            report = segment(data, st.selectbox("Group exposure by", ["risk","Contract","PaymentMethod"]))
+            report = segment(data, st.selectbox("Group exposure by", ["risk","Contract","PaymentMethod"], format_func=label_for))
             bars(report, report.columns[0], "expected_loss", "Expected loss")
-            st.dataframe(report, hide_index=True)
+            show_table(report)
             download(report, "revenue_risk")
         else:
             st.write("Suggested actions can overlap. Test them against usual care before rollout.")
             if len(flagged):
                 counts = flagged.recommendations.str.split(" | ", regex=False).explode().value_counts()
                 actions = counts.rename_axis("action").reset_index(name="accounts")
-                st.dataframe(actions, hide_index=True)
+                show_table(actions)
                 download(actions, "suggested_actions")
             else:
                 st.info("No eligible accounts in this selection.")
@@ -207,19 +251,21 @@ def main(api=api, snapshot=snapshot, *, demo=False):
         intervals = table("stats_intervals")
         st.subheader("95% confidence intervals")
         st.caption("Churn share is an illustrative binomial benchmark because the split fixed the class counts.")
-        st.dataframe(intervals, hide_index=True)
+        show_table(intervals)
         tests = table("stats_tests")
         st.subheader("Association tests")
         st.caption("Holm adjustment controls multiple testing. Compare effects within the same metric. Associations cannot establish causality.")
         display = tests[["test","statistic","metric","effect","p","holm_p","reject_05","diagnostic"]].copy()
         for column in ["p", "holm_p"]:
             display[column] = display[column].map("{:.3g}".format)
-        st.dataframe(display, hide_index=True)
+        show_table(display)
         download(tests, "statistical_tests")
     elif page == PAGES[4]:
         st.caption("Phase 8 · Full evaluation cohort · Fixed policy")
         m = table("holdout_metrics").set_index("policy").loc["locked"]
-        kpis([(k.upper(), f"{m[k]:.3f}") for k in ["roc_auc","ap","precision","recall"]])
+        kpis([(title, f"{m[k]:.3f}") for k, title in [
+            ("roc_auc", "ROC-AUC"), ("ap", "Average precision"),
+            ("precision", "Precision"), ("recall", "Recall")]])
         a,b = st.columns(2)
         with a:
             st.subheader("ROC curve")
@@ -231,7 +277,7 @@ def main(api=api, snapshot=snapshot, *, demo=False):
             chart(px.imshow([[m.tn,m.fp],[m.fn,m.tp]], x=["Stay","Leave"], y=["Stay","Leave"],
                             labels=dict(x="Predicted",y="Observed"), text_auto=True, color_continuous_scale="Teal", aspect="auto"))
         st.caption("Check false positives by group before outreach. Scores near the cutoff showed a calibration gap.")
-        st.dataframe(table("xai_groups")[["field","level","n","tpr","fpr","fpr_low","fpr_high"]], hide_index=True)
+        show_table(table("xai_groups")[["field","level","n","tpr","fpr","fpr_low","fpr_high"]])
         download(table("holdout_metrics"), "policy_metrics")
     else:
         st.caption("Phase 9 · Full evaluation cohort · Effects describe the fitted model only.")

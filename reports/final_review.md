@@ -19,8 +19,8 @@
 | 11 · MLOps | [Monitoring](mlops.md) and local release manifests | Archived files and both release digests checked. Active release remains 1.0.1. Its archived cleaning source predates the explicit CRLF export setting. The cleaned bytes still match. |
 | 12 · API | [Contract](../docs/api.md), endpoint tests and live HTTP | Six routes, invalid requests, explanation reconstruction and batch agreement checked. |
 | 13 · Dashboard | [User guide](../docs/dashboard.md) and Chrome | Ten sections exercised. Checked downloads, one-year filter, individual scoring, ten-row batch and simulation. |
-| 14 · Testing and deployment | [Runbook](../docs/deployment.md) | Pytest, Compose configuration, workflow lint and native smoke checks passed. Container runtime and hosted automation are unverified. |
-| 15 · Portfolio | [README](../README.md), [model card](../docs/model_card.md), [resume](../docs/resume.md) and [interview](../docs/interview.md) | Historical evidence supports the metrics. Three resume bullets and 38 interview answers. Both diagrams have PNG copies. |
+| 14 · Testing and deployment | [Runbook](../docs/deployment.md) | Pytest, Compose configuration, workflow lint and native smoke checks passed. Subsequent Docker and hosted CI checks passed. See the [audit](../FINAL_PROJECT_AUDIT.md). |
+| 15 · Portfolio | [README](../README.md), [model card](../docs/model_card.md), [resume](../docs/learning/resume.md) and [interview](../docs/learning/interview.md) | Historical evidence supports the metrics. Three resume bullets and 38 interview answers. Both diagrams have PNG copies. |
 
 ## Reproduction results
 
@@ -34,4 +34,4 @@ The roadmap's example module names are consolidated by responsibility. Dataset r
 
 ## Boundaries of the review
 
-Local validation does not establish hosted CI, Docker runtime, cloud deployment or prospective effectiveness. The dataset has no reliable scoring timestamp. An unchanged holdout replay verifies reproducibility, not a second independent evaluation. Establish outcome timing, review calibration and subgroup burdens on fresh accounts, then use a randomized trial before claiming retention impact. The application remains local and unauthenticated.
+Local validation does not establish hosted CI, Docker runtime, cloud deployment or prospective effectiveness. The dataset has no reliable scoring timestamp. An unchanged holdout replay verifies reproducibility, not a second independent evaluation. Establish outcome timing, review calibration and subgroup burdens on fresh accounts, then use a randomized trial before claiming retention impact. The [standalone dashboard](../docs/community_cloud.md) is now public. The unauthenticated API remains local.

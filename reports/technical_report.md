@@ -58,5 +58,4 @@ The 0.20–0.30 score bin contained 136 accounts with a mean score of 25.02% and
 
 MLflow records parameters, source and dataset fingerprints, validation imports, metrics and Joblib artifacts. Release 1.0.1 fixed a drift-bin labeling error without changing predictions. The API reloads the complete fitted pipeline and applies the approved cutoff. Streamlit reads historical reports or calls the local API for new accounts. All 1,409 evaluation predictions matched the prior scoring output. All 35,225 grouped explanation values matched the Phase 9 implementation within 0.000001 log odds.
 
-The local suite passed 76 tests. Configuration validation covered Compose and GitHub Actions lint. Container startup, hosted CI and cloud deployment remain unverified. [Deployment guide](../docs/deployment.md) · [Monitoring design](mlops.md)
-
+Local Docker Compose reproduced all 1,409 evaluation decisions. GitHub Actions passed regression and container checks. The [hosted demo](../docs/community_cloud.md) runs Streamlit independently of the local API. [Deployment guide](../docs/deployment.md) · [Monitoring design](mlops.md)

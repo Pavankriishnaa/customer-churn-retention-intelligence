@@ -1,0 +1,18 @@
+{
+  "description": "Predict telecom churn with XGBoost, explain scores with SHAP and prioritize retention outreach in Streamlit.",
+  "homepage": "https://pavankriishnaa-churn-intelligence.streamlit.app/",
+  "topics": [
+    "customer-churn",
+    "data-science",
+    "machine-learning",
+    "python",
+    "postgresql",
+    "xgboost",
+    "shap",
+    "mlflow",
+    "fastapi",
+    "streamlit",
+    "docker",
+    "github-actions"
+  ]
+}

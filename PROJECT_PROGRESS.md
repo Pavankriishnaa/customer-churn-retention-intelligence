@@ -506,7 +506,7 @@ No missing Phase 14 implementation items identified. Compose ps confirmed the Do
 
 ## Phase 15 · Documentation and resume preparation completed
 
-Replaced the planning README with the portfolio overview, architecture diagram, EDA figures, two verified dashboard screenshots, model comparison, evaluation trade-offs, local setup and API reference. Expanded docs/data_dictionary.md with all 21 source fields, six derived features and retention outputs. Added docs/workflow.md, docs/model_card.md, reports/technical_report.md and reports/business_insights.md. Career materials in docs/resume.md and docs/interview.md include a project description, three measured achievement bullets, a 261-word explanation and 38 interview questions with answers.
+Replaced the planning README with the portfolio overview, architecture diagram, EDA figures, two verified dashboard screenshots, model comparison, evaluation trade-offs, local setup and API reference. Expanded docs/data_dictionary.md with all 21 source fields, six derived features and retention outputs. Added docs/workflow.md, docs/model_card.md, reports/technical_report.md and reports/business_insights.md. Career materials in docs/learning/resume.md and docs/learning/interview.md include a project description, three measured achievement bullets, a 261-word explanation and 38 interview questions with answers.
 
 Checked the frozen historical ranking against observed labels after scoring. Priorities 1–100 contained 84 of the 374 historical churners (84% precision at 100 and 22.46% coverage). No treatment or financial outcome was measured. The scenario and resume distinguish historical evidence from assumptions. No changes to training, ranking, API or release.
 
@@ -608,3 +608,12 @@ Deployed the [public portfolio dashboard](https://pavankriishnaa-churn-intellige
 - Default individual scoring returned 58.63%, High, flagged, with 61.44 expected loss, recommendations and a signed SHAP chart. The prediction CSV download event fired.
 - Uploaded two synthetic records without identifiers or outcomes. The results showed 0.739 Critical and 0.0356 Low with the batch export control. Removed the test upload and returned to the overview.
 - Verification used the signed-in deployment session. No separate anonymous browser, long-running uptime or concurrent load test was performed. This deployment uses the standalone demo, not the Docker or FastAPI stack. Use synthetic inputs only. The earlier container advisories remain a separate concern for any future container deployment.
+
+## Recruiter-facing review and local improvements
+
+- Prepared [.github/repository.json](.github/repository.json) with the proposed GitHub About description, demo homepage and topics. After approval, copy these values into the repository About settings. GitHub does not apply this file automatically.
+- Reworked the README around the top 100 review positions and the separate 655-account threshold decision. Added linked CI and demo badges. Both SVGs and the workflow page returned HTTP 200. The badge reflects published main only.
+- Moved [resume notes](docs/learning/resume.md) and [interview practice](docs/learning/interview.md) under docs/learning. Refreshed deployment claims and distinguished the standalone public demo from local FastAPI. The earlier anonymous review verified the published dashboard and default prediction without login.
+- Updated display labels across prediction, analysis and explanation views. Added regression coverage for readable choices and the original request schema. Model, cutoff, API and CSV contracts are unchanged.
+- Local pytest passed 80 tests and 43 subtests with four SHAP and SQLAlchemy dependency warnings. Local Chrome exercised all ten standalone sections and 13 downloads including a filtered export. The default prediction was 58.63%, all ten batch risk bands matched the historical sample and pilot after-cost output rounded to 187.24.
+- Local changes await approval. No push, settings change or redeployment. Hosted CI has not evaluated this revision.

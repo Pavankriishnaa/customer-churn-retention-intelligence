@@ -62,6 +62,34 @@ class DashboardTests(unittest.TestCase):
             self.assertAlmostEqual(report.expected_loss.sum(),
                                    (self.data.MonthlyCharges * self.data.probability).sum())
 
+    def test_display_labels_keep_schema_values(self):
+        self.visit(1)
+        compare = self.ui.selectbox[0]
+        self.assertIn("Payment method", compare.options)
+        compare.set_value("PaymentMethod").run()
+        self.assertFalse(self.ui.exception)
+        self.assertIn("PaymentMethod", self.ui.dataframe[0].value.columns)
+        with patch("dashboard.core.api", return_value={
+                "model": "XGBoost", "threshold": .23, "version": "demo"}) as call:
+            self.visit(5)
+            fields = {widget.label: widget for widget in self.ui.selectbox}
+            senior = fields["Senior citizen"]
+            self.assertEqual(set(senior.options), {"Yes", "No"})
+            self.assertIn("Paperless billing", fields)
+            self.assertIn("Online security", [widget.label for widget in self.ui.checkbox])
+            senior.set_value(1).run()
+            def capture(path, body=None):
+                if body is None:
+                    return call.return_value
+                raise ValueError("End of request capture")
+
+            call.side_effect = capture
+            self.ui.button[0].click().run()
+            path, payload = call.call_args.args
+            self.assertEqual(path, "explain")
+            self.assertEqual(set(payload), set(INPUTS))
+            self.assertEqual(payload["SeniorCitizen"], 1)
+
     def test_predictions(self):
         with TestClient(app) as client:
             def send(path, body=None):
