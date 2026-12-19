@@ -108,7 +108,7 @@ Ran the prepared Stage 2 export on Windows using the existing Python environment
 
 ## Stage 3 · Local security review before provisioning
 
-**19 December 2026 · Local candidate only. Provisioning on hold.** See the [private demo plan](docs/private_demo.md) and [full package comparison](reports/stage3_scan.csv). Earlier Stage 1 counts describe the published Bookworm baseline. This candidate has not been published or tested by hosted CI.
+**19 December 2026 · Security changes published. Provisioning on hold.** See the [private demo plan](docs/private_demo.md) and [full package comparison](reports/stage3_scan.csv). Earlier Stage 1 counts describe the Bookworm baseline. [Hosted CI](https://github.com/Pavankriishnaa/customer-churn-retention-intelligence/actions/runs/50437166439) built and tested the Trixie Dockerfile at commit 79891fc. The scan below covers the locally built image. The workflow does not run Trivy or publish images.
 
 Rebuilt on digest-pinned Python 3.11.18 slim Trixie with the existing Debian upgrade and dependency checks. Trivy 0.77.0 scanned both local image archives offline using the same database updated 18 December 2026 at 19:11 UTC. Neither scan reported secrets. No exceptions or severity filters were applied. Candidate image ID is sha256:c3a93e51b4bb611ce0a82de6d4a303f7025593f10156e8fc11367819c8fabb19. The pinned base still receives mutable apt packages during builds, so verify the exact release image again.
 

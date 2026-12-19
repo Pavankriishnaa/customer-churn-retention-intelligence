@@ -578,4 +578,10 @@ Hosted CI verifies application behavior. The Stage 1 image findings remain open.
 
 Local Docker candidate moved from Bookworm to digest-pinned Python 3.11 slim Trixie. Same-database Trivy comparison reduced Critical package matches from 2 to 0 and High matches from 75 to 49 (13 distinct High advisories). No fixed versions were reported for remaining findings. See the [audit](FINAL_PROJECT_AUDIT.md), [comparison](reports/stage3_scan.csv) and [private demo plan](docs/private_demo.md).
 
-Passed 76 tests plus 43 subtests, six routes, ten dashboard sections and all 1,409 holdout decisions. Isolated containers stopped. Security changes remain local. No new push, cloud resource creation or remote deployment. Awaiting hosting choices and separate provisioning approval.
+Passed 76 tests plus 43 subtests, six routes, ten dashboard sections and all 1,409 holdout decisions locally. Isolated containers stopped.
+
+### Stage 3 · Security changes published and verified
+
+After approval, pushed [79891fc](https://github.com/Pavankriishnaa/customer-churn-retention-intelligence/commit/79891fc07aafd86c2fb614d2bfff6ae8bf3a7274) to main, preserving the existing progress edits in 3e4be7d. [Churn checks run 50437166439](https://github.com/Pavankriishnaa/customer-churn-retention-intelligence/actions/runs/50437166439) passed on Ubuntu. Dependency installation, input and release reconstruction, pytest, Docker Compose build and startup, full API replay, dashboard checks and teardown all passed. No CI fixes were needed.
+
+The vulnerability counts above come from the local Trivy scan. CI built and tested the Dockerfile without publishing an image or repeating that scan. The remaining 49 High package matches require review before deployment. No cloud resources were provisioned. Awaiting separate approval.
