@@ -564,3 +564,12 @@ Local origin configured for the supplied repository. Read-only Git queries retur
 ### Pre-publication Windows runtime check
 
 Verified the clean Stage 2 export with native FastAPI and Streamlit. All six API routes passed, 1,409 probabilities matched exactly, and Chrome exercised ten sections and 13 downloads. Updated both launch guides to bypass the first-run Streamlit prompt. Both services were left on loopback for review. No commit, push or cloud activity.
+
+
+## GitHub publication and hosted CI · 19 December 2026
+
+After explicit approval, published 165 reviewed files to the existing public [repository](https://github.com/Pavankriishnaa/customer-churn-retention-intelligence) on main. Verified the remote SHA matched initial commit f70b2823747a3842b3be67c8f7f3d2a92adf7c17.
+
+[GitHub Actions run 50435301398](https://github.com/Pavankriishnaa/customer-churn-retention-intelligence/actions/runs/50435301398) passed on Ubuntu 24.04 with Python 3.11. The runner checked out the project, installed dependencies, rebuilt the ignored data and MLflow release, staged the model, passed pytest, started Compose, replayed the API holdout and exercised the dashboard through the internal network. Teardown succeeded. No workflow failures required fixes.
+
+Hosted CI verifies application behavior. The Stage 1 image findings remain open. No cloud resources were provisioned and no application was deployed externally. Awaiting separate cloud approval.

@@ -66,7 +66,7 @@ docker compose down
 
 ## Stage 2 · Repository audit
 
-Configured local origin for [Pavankriishnaa/customer-churn-retention-intelligence](https://github.com/Pavankriishnaa/customer-churn-retention-intelligence). Read-only Git queries returned no advertised refs. No local commits existed. Visibility and write access were not established. No commit, push or hosted run occurred.
+Configured local origin for [Pavankriishnaa/customer-churn-retention-intelligence](https://github.com/Pavankriishnaa/customer-churn-retention-intelligence). Read-only Git queries returned no advertised refs. No local commits existed. At preflight, visibility and write access were unconfirmed. After approval, commit f70b282 was pushed to public main and [GitHub Actions run 50435301398](https://github.com/Pavankriishnaa/customer-churn-retention-intelligence/actions/runs/50435301398) passed.
 
 | Severity | Finding and disposition |
 |---|---|
@@ -79,14 +79,14 @@ Configured local origin for [Pavankriishnaa/customer-churn-retention-intelligenc
 
 An isolated Git index exported 165 files without touching the actual index. Customer CSVs, model bundles, local databases, virtual environments and private settings were excluded. All nine notebooks had empty outputs. Offline Trivy scanning reported no secret matches. No matching customer ID patterns or local user paths were detected. These checks cannot guarantee absence of secrets.
 
-Two clean source exports restored 7,043 IBM records, ran business analytics, reconstructed MLflow releases, staged them and passed 76 tests plus 43 subtests each. The final pytest run took 15.93 seconds with four dependency warnings. Both used the existing Windows Python environment. The original model pointer remained unchanged. Fresh dependency installation and hosted Ubuntu CI remain unverified.
+Two clean source exports restored 7,043 IBM records, ran business analytics, reconstructed MLflow releases, staged them and passed 76 tests plus 43 subtests each. The final pytest run took 15.93 seconds with four dependency warnings. Both used the existing Windows Python environment. The original model pointer remained unchanged. The subsequent hosted Ubuntu run verified fresh dependency installation.
 
 ## GitHub publication checklist
 
 - [x] Inspect candidate files, notebooks, ignore rules, local history and credential patterns.
 - [x] Check README, environment example, source export reproduction and workflow permissions.
-- [ ] Confirm visibility, licensing intent and distribution rights before public release.
-- [ ] Obtain explicit approval before publishing. Confirm hosted Actions results after an authorized push.
+- [ ] Review reuse rights before redistributing third-party material. Visibility is public. No project license was added.
+- [x] Obtain explicit approval, push to main and verify hosted Actions.
 
 ## Cloud checklist · Stage 3 pending approval
 
@@ -104,4 +104,4 @@ Two clean source exports restored 7,043 IBM records, ran business analytics, rec
 
 Ran the prepared Stage 2 export on Windows using the existing Python environment and its separately rebuilt release ending in 15a. FastAPI passed all six routes and rejected invalid input. The native HTTP replay matched all 1,409 stored probabilities exactly. Chrome automation exercised all ten dashboard pages, the default 58.63% prediction, ten-row batch scoring, a contract filter, SHAP example selection and 13 CSV downloads including a filtered repeat. Checked each export for customerID and Churn column exclusion. Both health endpoints passed again after the session.
 
-**Low · fixed.** Streamlit paused at the email prompt on first launch. The README and deployment guide now use headless startup for manual browser access. These results cover the local Windows runtime. Hosted execution remains pending.
+**Low · fixed.** Streamlit paused at the email prompt on first launch. The README and deployment guide now use headless startup for manual browser access. These results cover the local Windows runtime. The separate CI run also passed.

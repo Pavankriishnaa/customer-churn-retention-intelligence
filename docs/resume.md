@@ -14,5 +14,5 @@ Built a telecom retention decision-support application using Python, PostgreSQL,
 
 For data science roles, lead with model selection and explain the 49.01% precision at 85.83% recall. For analyst roles, lead with the review queue and eight PostgreSQL reports reconciled with Pandas. For ML engineering or Python roles, lead with API testing, release checks and reproducibility.
 
-Keep estimates labeled as scenarios. No measured churn reduction, realized revenue savings, live cloud deployment or hosted CI run is available.
+Keep estimates labeled as scenarios. Hosted CI passed on Ubuntu. No measured churn reduction, realized revenue savings or live cloud deployment is available.
 

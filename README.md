@@ -137,7 +137,7 @@ Send the 19 predictors without identifiers or outcomes. Invalid inputs return 42
 
 ## Verification, limitations and next steps
 
-- **Verified locally** · 76 automated tests passed. Chrome checks covered ten dashboard sections. Native service checks passed. Docker Compose ran both services locally. The API reproduced all 1,409 holdout decisions. Workflow lint passed locally. Hosted CI and cloud deployment remain unverified. See the [production audit](FINAL_PROJECT_AUDIT.md) for open image security findings.
+- **Verified locally** · 76 automated tests passed. Chrome checks covered ten dashboard sections. Native service checks passed. Docker Compose ran both services locally. The API reproduced all 1,409 holdout decisions. Workflow lint passed locally. [GitHub Actions run 50435301398](https://github.com/Pavankriishnaa/customer-churn-retention-intelligence/actions/runs/50435301398) passed on Ubuntu, including the regression suite and Docker integration checks. Cloud deployment remains pending. See the [production audit](FINAL_PROJECT_AUDIT.md) for open image security findings.
 - **Time and calibration** · A historical split cannot validate a future scoring date. In the 0.20–0.30 score band, predicted risk averaged 25.02% against 17.65% observed. Define a prospective horizon and audit calibration on fresh cohorts.
 - **Customer impact** · The false-positive rate was 51.49% for seniors and 29.41% for non-seniors. Review contact burden and opt-outs before a randomized trial. Measure incremental retention and margin.
 - **Operations** · Use only trusted release files on loopback. Require access controls and a separate deployment review before public use. [Monitoring plan](reports/mlops.md)

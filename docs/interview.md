@@ -138,5 +138,5 @@ When missing values disappeared, numerical bin labels changed from floating-poin
 It compares the running API version with the approved local pointer, checks historical scores and exercises the application endpoints.
 
 ### 38. What deployment work is still unverified?
-Both containers ran locally under Ubuntu WSL2. All 1,409 holdout decisions matched. Workflow lint passed locally. Hosted CI and cloud deployment remain unverified. The image still has unresolved security findings.
+Both containers ran locally under Ubuntu WSL2. All 1,409 holdout decisions matched. Workflow lint passed locally. [GitHub Actions run 50435301398](https://github.com/Pavankriishnaa/customer-churn-retention-intelligence/actions/runs/50435301398) passed on Ubuntu, including the regression suite and Docker integration checks. Cloud deployment remains pending. The image still has unresolved security findings.
 
