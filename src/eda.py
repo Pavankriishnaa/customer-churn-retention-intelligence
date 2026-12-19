@@ -19,7 +19,12 @@ def cohorts():
     expected = "489d91f67094e9da6d4333eec170fd7ae1f65b74e8942c6ab0c7527fbea4362e"
     if hashlib.sha256(SOURCE.read_bytes()).hexdigest() != expected:
         raise ValueError("Review changed Phase 2 snapshot before splitting")
-    data = pd.read_csv(SOURCE).set_index("customerID")
+    return split_accounts(pd.read_csv(SOURCE))
+
+
+def split_accounts(frame):
+    """Apply the frozen split to a verified, cleaned snapshot."""
+    data = frame.set_index("customerID")
     if not data.index.is_unique:
         raise ValueError("Repeated account key")
     keys = data.index.to_series().map(lambda key: hashlib.sha256(f"42:{key}".encode()).hexdigest())

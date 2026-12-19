@@ -9,24 +9,11 @@ import streamlit as st
 from dashboard.core import BANDS, api, parse_csv, results, segment, snapshot, table
 from src.feature_engineering import ADDONS, INPUTS
 
-st.set_page_config(page_title="Retention | Telco", page_icon="📊", layout="wide")
 PAGES = ["Executive Overview", "Customer Analytics", "Churn Analysis", "Statistical Insights",
          "Model Performance", "Individual Customer Prediction", "Batch Customer Prediction",
          "Explainable AI", "Revenue Risk Analysis", "Retention Recommendations"]
 TEAL, BLUE, GOLD, RED = "#087F74", "#376BB1", "#D28A22", "#BF495B"
 COLORS = dict(zip(BANDS, [TEAL, BLUE, GOLD, RED]))
-st.markdown("""<style>
-.block-container{padding-top:2.4rem;padding-bottom:3rem;max-width:1480px}
-[data-testid="stMetric"]{border:1px solid #889baa50;border-radius:12px;padding:12px 16px;
-border-top:3px solid #17998d}
-[data-testid="stMetricValue"]{font-size:1.65rem}
-</style>""", unsafe_allow_html=True)
-st.sidebar.markdown("### ◈  Telco  /  Retention")
-page = st.sidebar.radio("Workspace", PAGES)
-st.caption("CUSTOMER INTELLIGENCE   /   " + str(PAGES.index(page)+1).zfill(2))
-st.title(page)
-
-
 def kpis(pairs):
     for col, (label, value) in zip(st.columns(len(pairs)), pairs):
         col.metric(label, value)
@@ -65,7 +52,7 @@ def effects(frame, y):
     chart(fig, 400)
 
 
-def individual(data):
+def individual(data, api):
     st.caption("Defaults use one historical example. No customer key or churn outcome is submitted.")
     def choose(k):
         choices = list(data[k].drop_duplicates())
@@ -105,7 +92,7 @@ def individual(data):
         download(results([r]), "prediction")
 
 
-def batch():
+def batch(api):
     st.write("Upload 1–100 accounts. Exclude identifiers and outcomes. Results follow the original row order.")
     st.download_button("Download blank template", ",".join(INPUTS)+"\n", "template.csv", "text/csv", on_click="ignore")
     file = st.file_uploader("CSV with 19 predictors", type="csv", max_upload_size=1)
@@ -116,18 +103,32 @@ def batch():
         download(output, "batch_predictions")
 
 
-def main():
+def main(api=api, snapshot=snapshot, *, demo=False):
+    st.set_page_config(page_title="Retention | Telco", page_icon="📊", layout="wide")
+    st.markdown("""<style>
+    .block-container{padding-top:2.4rem;padding-bottom:3rem;max-width:1480px}
+    [data-testid="stMetric"]{border:1px solid #889baa50;border-radius:12px;padding:12px 16px;
+    border-top:3px solid #17998d}
+    [data-testid="stMetricValue"]{font-size:1.65rem}
+    </style>""", unsafe_allow_html=True)
+    st.sidebar.markdown("### ◈  Telco  /  Retention")
+    page = st.sidebar.radio("Workspace", PAGES)
+    st.caption("CUSTOMER INTELLIGENCE   /   " + str(PAGES.index(page)+1).zfill(2))
+    st.title(page)
+    if demo:
+        st.sidebar.info("Portfolio demo · Public IBM sample. Use synthetic inputs only.")
     if page in [PAGES[5], PAGES[6]]:
-        st.caption("Local FastAPI  ·  One-month exposure is illustrative. Offers need testing.")
+        mode = "In-app scoring" if demo else "Local FastAPI"
+        st.caption(f"{mode}  ·  One-month exposure is illustrative. Offers need testing.")
         try:
             info = api("model/info")
             st.sidebar.caption(f"Connected · {info['model']} · cutoff {info['threshold']} · {info['version'].split('-')[0]}")
             if page == PAGES[5]:
-                individual(snapshot()[INPUTS])
+                individual(snapshot()[INPUTS], api)
             else:
-                batch()
+                batch(api)
         except (requests.RequestException, UnicodeError, csv.Error):
-            st.error("Check the local API on port 8000 and use a valid UTF-8 CSV.")
+            st.error("Use a valid UTF-8 CSV." if demo else "Check the local API on port 8000 and use a valid UTF-8 CSV.")
         except ValueError as error:
             st.error(str(error))
         return
@@ -247,5 +248,6 @@ def main():
         download(frame, "shap_effects")
 
 
-main()
+if __name__ == "__main__":
+    main()
 

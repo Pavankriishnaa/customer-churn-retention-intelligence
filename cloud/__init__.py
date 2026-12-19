@@ -1,0 +1,1 @@
+"""Standalone Community Cloud application."""

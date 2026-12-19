@@ -87,6 +87,8 @@ Test first-bill guidance for recent signups, optional plan comparisons for flexi
 
 ## Run locally
 
+For a single-process portfolio demo, follow the [Streamlit Community Cloud guide](docs/community_cloud.md). The demo runs locally without FastAPI and uses the public IBM sample. The setup below runs the original two-service application.
+
 Clone the repository and enter the project folder.
 
 ```powershell
@@ -137,7 +139,7 @@ Send the 19 predictors without identifiers or outcomes. Invalid inputs return 42
 
 ## Verification, limitations and next steps
 
-- **Verified locally** · 76 automated tests passed. Chrome checks covered ten dashboard sections. Native service checks passed. Docker Compose ran both services locally. The API reproduced all 1,409 holdout decisions. Workflow lint passed locally. [GitHub Actions run 50435301398](https://github.com/Pavankriishnaa/customer-churn-retention-intelligence/actions/runs/50435301398) passed on Ubuntu, including the regression suite and Docker integration checks. Cloud deployment remains pending. See the [production audit](FINAL_PROJECT_AUDIT.md) for open image security findings.
+- **Verified locally** · 79 tests and 43 subtests passed. Chrome checks covered all ten sections in standalone mode on Windows and Linux. Docker Compose ran the original two services and reproduced all 1,409 holdout decisions. [GitHub Actions run 50437166439](https://github.com/Pavankriishnaa/customer-churn-retention-intelligence/actions/runs/50437166439) verified the earlier Docker security update. Community Cloud deployment remains pending. See the [production audit](FINAL_PROJECT_AUDIT.md) for open image security findings.
 - **Time and calibration** · A historical split cannot validate a future scoring date. In the 0.20–0.30 score band, predicted risk averaged 25.02% against 17.65% observed. Define a prospective horizon and audit calibration on fresh cohorts.
 - **Customer impact** · The false-positive rate was 51.49% for seniors and 29.41% for non-seniors. Review contact burden and opt-outs before a randomized trial. Measure incremental retention and margin.
 - **Operations** · Use only trusted release files on loopback. Require access controls and a separate deployment review before public use. [Monitoring plan](reports/mlops.md)
