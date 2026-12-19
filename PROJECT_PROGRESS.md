@@ -623,3 +623,13 @@ Deployed the [public portfolio dashboard](https://pavankriishnaa-churn-intellige
 - Published ea3dc53 and confirmed GitHub About matches the approved description, dashboard URL and 12 topics.
 - [GitHub Actions run 50474206542](https://github.com/Pavankriishnaa/customer-churn-retention-intelligence/actions/runs/50474206542) passed release recreation, regression tests, Compose startup, both services and internal routing.
 - Anonymous Chrome sessions accessed all ten hosted sections, scored the default example at 58.63% and downloaded prediction.csv. Initial checks still showed the previous field names. Verify the rollout separately from service availability by checking for the Senior citizen and Paperless billing labels.
+
+## Streamlit rollout verified after approved reboot
+
+[GitHub Actions run 50474612379](https://github.com/Pavankriishnaa/customer-churn-retention-intelligence/actions/runs/50474612379) passed on dad8345, including the regression suite, Docker Compose and service routing. Restarted the Community Cloud app for main at cloud/streamlit_app.py to resolve stale display labels.
+
+- A fresh signed-out Chrome session opened the [public dashboard](https://pavankriishnaa-churn-intelligence.streamlit.app/) and visited all ten sections without a Streamlit exception. The overview displayed 1,409 accounts.
+- Confirmed Senior citizen, Paperless billing, Payment method, Online security and Phone service. The default prediction remained 58.63% and prediction.csv downloaded.
+- Downloaded the 19-column template and scored two synthetic accounts. The downloaded batch returned High and Low in input order. The SHAP export contained 25 rows.
+
+The stale labels are resolved. No application or model changes were needed.
