@@ -573,3 +573,9 @@ After explicit approval, published 165 reviewed files to the existing public [re
 [GitHub Actions run 50435301398](https://github.com/Pavankriishnaa/customer-churn-retention-intelligence/actions/runs/50435301398) passed on Ubuntu 24.04 with Python 3.11. The runner checked out the project, installed dependencies, rebuilt the ignored data and MLflow release, staged the model, passed pytest, started Compose, replayed the API holdout and exercised the dashboard through the internal network. Teardown succeeded. No workflow failures required fixes.
 
 Hosted CI verifies application behavior. The Stage 1 image findings remain open. No cloud resources were provisioned and no application was deployed externally. Awaiting separate cloud approval.
+
+## Stage 3 · Security assessment and planning · 19 December 2026
+
+Local Docker candidate moved from Bookworm to digest-pinned Python 3.11 slim Trixie. Same-database Trivy comparison reduced Critical package matches from 2 to 0 and High matches from 75 to 49 (13 distinct High advisories). No fixed versions were reported for remaining findings. See the [audit](FINAL_PROJECT_AUDIT.md), [comparison](reports/stage3_scan.csv) and [private demo plan](docs/private_demo.md).
+
+Passed 76 tests plus 43 subtests, six routes, ten dashboard sections and all 1,409 holdout decisions. Isolated containers stopped. Security changes remain local. No new push, cloud resource creation or remote deployment. Awaiting hosting choices and separate provisioning approval.

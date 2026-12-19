@@ -105,3 +105,30 @@ Two clean source exports restored 7,043 IBM records, ran business analytics, rec
 Ran the prepared Stage 2 export on Windows using the existing Python environment and its separately rebuilt release ending in 15a. FastAPI passed all six routes and rejected invalid input. The native HTTP replay matched all 1,409 stored probabilities exactly. Chrome automation exercised all ten dashboard pages, the default 58.63% prediction, ten-row batch scoring, a contract filter, SHAP example selection and 13 CSV downloads including a filtered repeat. Checked each export for customerID and Churn column exclusion. Both health endpoints passed again after the session.
 
 **Low · fixed.** Streamlit paused at the email prompt on first launch. The README and deployment guide now use headless startup for manual browser access. These results cover the local Windows runtime. The separate CI run also passed.
+
+## Stage 3 · Local security review before provisioning
+
+**19 December 2026 · Local candidate only. Provisioning on hold.** See the [private demo plan](docs/private_demo.md) and [full package comparison](reports/stage3_scan.csv). Earlier Stage 1 counts describe the published Bookworm baseline. This candidate has not been published or tested by hosted CI.
+
+Rebuilt on digest-pinned Python 3.11.18 slim Trixie with the existing Debian upgrade and dependency checks. Trivy 0.77.0 scanned both local image archives offline using the same database updated 18 December 2026 at 19:11 UTC. Neither scan reported secrets. No exceptions or severity filters were applied. Candidate image ID is sha256:c3a93e51b4bb611ce0a82de6d4a303f7025593f10156e8fc11367819c8fabb19. The pinned base still receives mutable apt packages during builds, so verify the exact release image again.
+
+| Image | Critical | High | Medium | Low | Unknown | Unique advisories |
+|---|---:|---:|---:|---:|---:|---:|
+| Bookworm baseline | 2 | 75 | 178 | 120 | 15 | 188 |
+| Trixie candidate | 0 | 49 | 76 | 69 | 15 | 103 |
+
+**Critical · cleared in the candidate.** Debian lists Trixie fixes for [SQLite CVE-2025-7458](https://security-tracker.debian.org/tracker/CVE-2025-7458) and [zlib CVE-2023-45853](https://security-tracker.debian.org/tracker/CVE-2023-45853). Debian also explains that the older zlib package did not build the affected MiniZip component. The prior match alone did not prove exposure.
+
+**High · open.** The 49 matches correspond to 13 advisories, down from 26. No candidate finding had a fixed version in the scan. The candidate had zero reported Python package findings. The following observations reduce exposure but do not prove the libraries are safe.
+
+| Group | Matches | Runtime assessment |
+|---|---:|---|
+| util-linux | 40 | Four advisories repeated across ten packages. mount and nsenter are present. No shell execution in API or dashboard code was found. UID 10001, zero effective API capabilities, all capabilities dropped, no new privileges and read-only roots limit privileged operations. |
+| SQLite | 4 | No sqlite3 command on PATH. MLflow training uses SQLite, but its tracking database is excluded from serving mounts. The reviewed handlers take no arbitrary SQL, database uploads or changesets. The library remains installed. |
+| ncurses | 4 | No interactive terminal is required by the web services. Do not expose interactive sessions to end users. |
+| systemd, Perl | 3 | No systemd-homed binary at its standard path and Perl could not load Archive::Tar. Keep the package matches visible for vendor review. |
+| dpkg, ACL | 2 | Package tooling remains installed. The application does not install packages or accept archives for extraction. Keep host mounts read-only and restrict operator access. |
+
+**Validation.** The local suite passed 76 tests and 43 subtests with four warnings. An isolated Compose project used ports 18000 and 18501 to avoid the existing native sessions. The smoke and replay scripts used temporary port substitutions only. Both health checks, all six routes, invalid input handling, all ten Streamlit AppTest sections and individual scoring passed. All 1,409 decisions and risk categories matched. Maximum probability difference was 3.73 × 10⁻⁹ and ROC-AUC was 0.85970. The test stack was removed.
+
+**Release decision.** Keep external deployment on hold. Review the residual High and unknown findings against updated vendor guidance and rescan before any approved private pilot. No mitigation here grants risk acceptance. Public serving additionally requires authentication, TLS, request limits and operational monitoring. Obtain the provider, region, budget, lifetime and explicit approval before creating resources.
