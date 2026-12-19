@@ -593,4 +593,9 @@ Added [standalone demo instructions](docs/community_cloud.md), cloud/streamlit_a
 - Local pytest passed 79 tests and 43 subtests with four dependency warnings. New checks cover parity, isolated snapshots, invalid requests, download failure and recovery.
 - A clean Linux container with Python 3.11, one CPU and a 768 MiB limit used the demo dependencies and a read-only application directory. Observed peak container memory was approximately 221 MiB during the single-browser check. This is not a hosted capacity guarantee. All 1,409 flags and five-decimal probabilities matched the saved reference, including 655 flagged accounts.
 - Chrome checks on Linux and Windows exercised all ten pages, the 58.63% example, ten-row batch, SHAP, filters and 13 CSV downloads per run. The rebuilt original Compose stack passed all six routes, ten AppTest sections and all 1,409 historical decisions. Temporary test containers stopped. Windows preview started on loopback port 18511.
-- Local changes only. No commit, push, hosted CI for these changes, provisioning or deployment. Wait for approval before publication and hosting. Verify cold starts, platform dependency installation, resource limits and privacy settings on the host after approval.
+
+### Standalone dashboard published to GitHub
+
+After local review and approval, pushed [9a84623](https://github.com/Pavankriishnaa/customer-churn-retention-intelligence/commit/9a8462396ceb061b9d1cb0efd318c6d512e1980a) to main. [GitHub Actions run 50468825552](https://github.com/Pavankriishnaa/customer-churn-retention-intelligence/actions/runs/50468825552) passed dependency installation, data and model reconstruction, the full pytest suite including the standalone tests, Compose startup, API replay, dashboard integration and teardown. No CI fixes were needed.
+
+The runner used the project's CI environment. Streamlit Community Cloud deployment awaits separate approval. Once approved, verify the platform's installation of cloud/requirements.txt, cold starts, resource usage, privacy settings and live scoring before sharing the URL.
