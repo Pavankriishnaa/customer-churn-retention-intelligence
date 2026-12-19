@@ -1,4 +1,6 @@
-# Phase 14 · Test and deploy the local application
+# Running and deploying the dashboard
+
+The [live dashboard](https://pavankriishnaa-churn-intelligence.streamlit.app/) runs as a single Streamlit Community Cloud app. See the [hosted configuration and verification steps](community_cloud.md). The instructions below cover the separate FastAPI and Streamlit setup for local development and Docker.
 
 ## Reproduce on Windows
 
@@ -107,5 +109,5 @@ Use an approved x86-64 Ubuntu VM, for example Amazon EC2. Obtain explicit approv
 4. From the workstation run `ssh -N -L 8501:127.0.0.1:8501 -L 8000:127.0.0.1:8000 ubuntu@YOUR_APPROVED_HOST` with the approved key. Visit the loopback links. Verify a prediction and report download.
 5. Run docker compose down, close the tunnel and release approved billable resources according to the account owner's retention instructions.
 
-This is a private demonstration design. Public service would need authentication, TLS, request limits, operational monitoring and a separate review of customer data handling. No live cloud deployment was performed.
+This is a private demonstration design. Public service would need authentication, TLS, request limits, operational monitoring and a separate review of customer data handling. The optional private VM deployment has not been performed.
 

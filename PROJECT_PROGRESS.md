@@ -598,4 +598,13 @@ Added [standalone demo instructions](docs/community_cloud.md), cloud/streamlit_a
 
 After local review and approval, pushed [9a84623](https://github.com/Pavankriishnaa/customer-churn-retention-intelligence/commit/9a8462396ceb061b9d1cb0efd318c6d512e1980a) to main. [GitHub Actions run 50468825552](https://github.com/Pavankriishnaa/customer-churn-retention-intelligence/actions/runs/50468825552) passed dependency installation, data and model reconstruction, the full pytest suite including the standalone tests, Compose startup, API replay, dashboard integration and teardown. No CI fixes were needed.
 
-The runner used the project's CI environment. Streamlit Community Cloud deployment awaits separate approval. Once approved, verify the platform's installation of cloud/requirements.txt, cold starts, resource usage, privacy settings and live scoring before sharing the URL.
+The runner used the project's CI environment. The subsequent Community Cloud deployment and its verification are recorded below.
+
+## Stage 3 · Streamlit Community Cloud deployment · 19 December 2026
+
+Deployed the [public portfolio dashboard](https://pavankriishnaa-churn-intelligence.streamlit.app/) from main at cloud/streamlit_app.py. The local checkout was at 7c88f5d. Streamlit's build logs confirmed Python 3.11.18 and uv installation from cloud/requirements.txt. Both root and app requirements files were detected. Streamlit selected the intended app-specific dependencies. No app secrets were supplied and no code fix was needed.
+
+- Visited all ten hosted sections. Executive Overview displayed 1,409 accounts, 655 high or critical, 0.860 ROC-AUC and 85.8% recall. The One year filter matched the local count of 281. Reloading restored 1,409.
+- Default individual scoring returned 58.63%, High, flagged, with 61.44 expected loss, recommendations and a signed SHAP chart. The prediction CSV download event fired.
+- Uploaded two synthetic records without identifiers or outcomes. The results showed 0.739 Critical and 0.0356 Low with the batch export control. Removed the test upload and returned to the overview.
+- Verification used the signed-in deployment session. No separate anonymous browser, long-running uptime or concurrent load test was performed. This deployment uses the standalone demo, not the Docker or FastAPI stack. Use synthetic inputs only. The earlier container advisories remain a separate concern for any future container deployment.

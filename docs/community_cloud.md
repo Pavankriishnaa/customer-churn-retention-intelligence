@@ -1,6 +1,10 @@
 # Streamlit Community Cloud demo
 
-This optional entry point serves all ten sections in one Streamlit process. The original [FastAPI and Compose deployment](deployment.md) stays available. The demo uses neither a running API nor a saved MLflow release.
+[Open the live customer churn dashboard](https://pavankriishnaa-churn-intelligence.streamlit.app/)
+
+The hosted app uses the public IBM sample. Use synthetic inputs only. If the sidebar is collapsed, select the arrows at the top left to navigate.
+
+This entry point serves all ten sections in one Streamlit process. The original [FastAPI and Compose deployment](deployment.md) stays available. The demo uses neither a running API nor a saved MLflow release.
 
 ## Run locally
 
@@ -20,9 +24,14 @@ On a cold start the demo fetches the pinned public IBM sample into a temporary d
 
 Streamlit caches the fitted model and public reference cohort in memory. The app validates submissions with the API schemas and uses the same native TreeSHAP and recommendation code. It does not cache or write submissions to a database. Use synthetic inputs only. Browser uploads are sent to the host for processing. The limit is 100 rows and 1 MB per CSV. Predictions use the demo-ibm label to distinguish a reconstructed model from a tracked release.
 
-## After publication and separate deployment approval
+## Live configuration and repeatable checks
+
+The initial build used Python 3.11.18. The logs confirmed that uv selected `cloud/requirements.txt` despite the second requirements file at the repository root. No secret values were needed. The following steps describe how to reproduce and verify the deployment.
 
 1. Confirm the approved commit passed GitHub Actions. Review public access and free-tier limits. Do not upload private datasets, tracking stores or model binaries.
 2. In Community Cloud select Pavankriishnaa/customer-churn-retention-intelligence, branch main, entry point cloud/streamlit_app.py. Select Python 3.11 in Advanced settings. No app secrets are required.
 3. Check the build log for cloud/requirements.txt and libgomp1. The entry-point directory takes precedence over the root dependency snapshot. See [Streamlit dependency discovery](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies). The Linux x86-64 wheel uses xgboost-cpu. Community Cloud manages its own runtime independently of this repository's Dockerfile.
-4. Verify 1,409 accounts, 655 flags, a 58.63% default score, batch validation, filters, explanations and downloads. Test wake-up after inactivity and review memory consumption before sharing a URL. If setup fails, keep the demo private or stop it and inspect the logs without exposing inputs.
+4. Open Executive Overview and check for 1,409 accounts and 655 high or critical risks. Filter Contract to One year and confirm 281 accounts. Clear the filter.
+5. Open Individual Customer Prediction and select Score and explain. The default example should show 58.63%, High, and a signed SHAP chart. Test the prediction download and score a synthetic CSV through Batch Customer Prediction.
+
+All ten sections loaded during the initial signed-in check. The two-row synthetic batch returned Critical and Low. A separate anonymous interactive session, wake-up after inactivity and concurrent load remain unverified. If startup fails, check the selected Python version, package installation and IBM sample download in Manage app before retrying.

@@ -1,5 +1,9 @@
 # Customer churn prediction and retention intelligence
 
+**[Open the live dashboard](https://pavankriishnaa-churn-intelligence.streamlit.app/)** · [Deployment guide](docs/community_cloud.md)
+
+Try **Individual Customer Prediction** and select **Score and explain** to see the default example. On narrow screens, open the sidebar with the arrows at the top left. Use synthetic data only for uploads.
+
 **Which customers should a telecom team review if it can contact only 100?** This project uses historical churn, monthly charges and service information to rank accounts, explain individual predictions and estimate the billing exposed to churn.
 
 The XGBoost model flagged **321 of 374 churners** in a 1,409-account evaluation cohort. Among the 655 flagged accounts, the first 100 ranked by expected billing loss included **84 historical churners**. That is 84% precision at 100 and 22.46% coverage of evaluation churners. No retention campaign was run.
@@ -139,7 +143,7 @@ Send the 19 predictors without identifiers or outcomes. Invalid inputs return 42
 
 ## Verification, limitations and next steps
 
-- **Verified locally** · 79 tests and 43 subtests passed. Chrome checks covered all ten sections in standalone mode on Windows and Linux. Docker Compose ran the original two services and reproduced all 1,409 holdout decisions. [GitHub Actions run 50437166439](https://github.com/Pavankriishnaa/customer-churn-retention-intelligence/actions/runs/50437166439) verified the earlier Docker security update. Community Cloud deployment remains pending. See the [production audit](FINAL_PROJECT_AUDIT.md) for open image security findings.
+- **Verified locally** · 79 tests and 43 subtests passed. Chrome checks covered all ten sections in standalone mode on Windows and Linux. Docker Compose ran the original two services and reproduced all 1,409 holdout decisions. [GitHub Actions run 50437166439](https://github.com/Pavankriishnaa/customer-churn-retention-intelligence/actions/runs/50437166439) verified the earlier Docker security update. The standalone demo runs on Streamlit Community Cloud. See the [production audit](FINAL_PROJECT_AUDIT.md) for open image security findings.
 - **Time and calibration** · A historical split cannot validate a future scoring date. In the 0.20–0.30 score band, predicted risk averaged 25.02% against 17.65% observed. Define a prospective horizon and audit calibration on fresh cohorts.
 - **Customer impact** · The false-positive rate was 51.49% for seniors and 29.41% for non-seniors. Review contact burden and opt-outs before a randomized trial. Measure incremental retention and margin.
 - **Operations** · Use only trusted release files on loopback. Require access controls and a separate deployment review before public use. [Monitoring plan](reports/mlops.md)

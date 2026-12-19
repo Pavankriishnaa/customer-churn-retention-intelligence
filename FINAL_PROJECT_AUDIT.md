@@ -2,7 +2,7 @@
 
 **19 December 2026 · Stages 1 and 2 of 3 · Docker and repository preparation**
 
-Local functionality and repository preparation passed. Publication was approved after local review. See [the project record](PROJECT_PROGRESS.md) for the latest CI status. Cloud deployment remains on hold.
+Local functionality and repository preparation passed. Publication was approved after local review. See [the project record](PROJECT_PROGRESS.md) for the latest CI status. The [standalone dashboard](https://pavankriishnaa-churn-intelligence.streamlit.app/) is live on Streamlit Community Cloud. The Docker stack remains undeployed.
 
 ## Evidence from this run
 
@@ -88,7 +88,11 @@ Two clean source exports restored 7,043 IBM records, ran business analytics, rec
 - [ ] Review reuse rights before redistributing third-party material. Visibility is public. No project license was added.
 - [x] Obtain explicit approval, push to main and verify hosted Actions.
 
-## Cloud checklist · Stage 3 pending approval
+## Cloud deployment status
+
+- [x] Deploy the approved standalone Streamlit app and verify all ten sections, scoring, filters and the prediction download. See [hosted verification](docs/community_cloud.md).
+
+### Separate container deployment · pending approval
 
 - [ ] Resolve security findings and verify a clean image, private networking, authentication, TLS, secrets, resource limits and data access.
 - [ ] Confirm target, budget, monitoring, rollback and incident ownership. Test load and recovery.
@@ -108,7 +112,7 @@ Ran the prepared Stage 2 export on Windows using the existing Python environment
 
 ## Stage 3 · Local security review before provisioning
 
-**19 December 2026 · Security changes published. Provisioning on hold.** See the [private demo plan](docs/private_demo.md) and [full package comparison](reports/stage3_scan.csv). Earlier Stage 1 counts describe the Bookworm baseline. [Hosted CI](https://github.com/Pavankriishnaa/customer-churn-retention-intelligence/actions/runs/50437166439) built and tested the Trixie Dockerfile at commit 79891fc. The scan below covers the locally built image. The workflow does not run Trivy or publish images.
+**19 December 2026 · Security changes published. VM provisioning on hold.** See the [private demo plan](docs/private_demo.md) and [full package comparison](reports/stage3_scan.csv). Earlier Stage 1 counts describe the Bookworm baseline. [Hosted CI](https://github.com/Pavankriishnaa/customer-churn-retention-intelligence/actions/runs/50437166439) built and tested the Trixie Dockerfile at commit 79891fc. The scan below covers the locally built image. The workflow does not run Trivy or publish images.
 
 Rebuilt on digest-pinned Python 3.11.18 slim Trixie with the existing Debian upgrade and dependency checks. Trivy 0.77.0 scanned both local image archives offline using the same database updated 18 December 2026 at 19:11 UTC. Neither scan reported secrets. No exceptions or severity filters were applied. Candidate image ID is sha256:c3a93e51b4bb611ce0a82de6d4a303f7025593f10156e8fc11367819c8fabb19. The pinned base still receives mutable apt packages during builds, so verify the exact release image again.
 
@@ -131,4 +135,4 @@ Rebuilt on digest-pinned Python 3.11.18 slim Trixie with the existing Debian upg
 
 **Validation.** The local suite passed 76 tests and 43 subtests with four warnings. An isolated Compose project used ports 18000 and 18501 to avoid the existing native sessions. The smoke and replay scripts used temporary port substitutions only. Both health checks, all six routes, invalid input handling, all ten Streamlit AppTest sections and individual scoring passed. All 1,409 decisions and risk categories matched. Maximum probability difference was 3.73 × 10⁻⁹ and ROC-AUC was 0.85970. The test stack was removed.
 
-**Release decision.** Keep external deployment on hold. Review the residual High and unknown findings against updated vendor guidance and rescan before any approved private pilot. No mitigation here grants risk acceptance. Public serving additionally requires authentication, TLS, request limits and operational monitoring. Obtain the provider, region, budget, lifetime and explicit approval before creating resources.
+**Release decision.** Keep external deployment of the Docker stack on hold. Review the residual High and unknown findings against updated vendor guidance and rescan before any approved private pilot. No mitigation here grants risk acceptance. Public serving additionally requires authentication, TLS, request limits and operational monitoring. Obtain the provider, region, budget, lifetime and explicit approval before creating resources.
