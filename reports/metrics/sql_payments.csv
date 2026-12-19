@@ -1,0 +1,5 @@
+payment_method,accounts,departures,churn_pct
+Electronic check,1865,851,45.63
+Mailed check,1296,242,18.6728
+Bank transfer (automatic),1228,209,17.0195
+Credit card (automatic),1245,193,15.502

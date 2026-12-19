@@ -1,0 +1,10 @@
+contract,internet_service,accounts,retained,retention_pct
+Two year,No,492,487,98.9837
+Two year,DSL,522,510,97.7011
+One year,No,302,295,97.6821
+Two year,Fiber optic,342,319,93.2749
+One year,DSL,446,407,91.2556
+Month-to-month,No,419,340,81.1456
+One year,Fiber optic,444,358,80.6306
+Month-to-month,DSL,986,658,66.7343
+Month-to-month,Fiber optic,1681,765,45.5086

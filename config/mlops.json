@@ -1,0 +1,7 @@
+{
+  "experiment": "telco-retention",
+  "release": "1.0.1",
+  "drift_tv": 0.10,
+  "missing_delta": 0.05,
+  "min_batch": 200
+}

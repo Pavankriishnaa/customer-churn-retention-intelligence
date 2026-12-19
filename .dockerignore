@@ -1,0 +1,12 @@
+**
+!Dockerfile
+!requirements-dashboard.txt
+!requirements-runtime.txt
+!src/
+!src/*.py
+!api/
+!api/*.py
+!dashboard/
+!dashboard/*.py
+**/__pycache__/
+

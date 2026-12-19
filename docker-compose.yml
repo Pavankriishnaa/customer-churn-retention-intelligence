@@ -1,0 +1,55 @@
+x-mount: &mount
+  type: bind
+  read_only: true
+  bind:
+    create_host_path: false
+
+x-service: &service
+  build: .
+  image: telco-retention:local
+  read_only: true
+  tmpfs:
+    - /tmp:rw,nosuid,size=256m
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  healthcheck: &probe
+    interval: 10s
+    timeout: 5s
+    retries: 9
+    start_period: 30s
+    test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+
+services:
+  api:
+    <<: *service
+    ports: ["127.0.0.1:8000:8000"]
+    volumes:
+      - <<: *mount
+        source: ./runtime/models
+        target: /app/models
+      - <<: *mount
+        source: ./reports/metrics/retention_bands.csv
+        target: /app/reports/metrics/retention_bands.csv
+  dashboard:
+    <<: *service
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      TELCO_API_HOST: api
+    command: ["python", "-m", "streamlit", "run", "dashboard/app.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true", "--server.fileWatcherType=none"]
+    ports: ["127.0.0.1:8501:8501"]
+    volumes:
+      - <<: *mount
+        source: ./data/processed/telco_clean.csv
+        target: /app/data/processed/telco_clean.csv
+      - <<: *mount
+        source: ./data/processed/retention_scores.csv
+        target: /app/data/processed/retention_scores.csv
+      - <<: *mount
+        source: ./reports/metrics
+        target: /app/reports/metrics
+    healthcheck:
+      <<: *probe
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)"]
+

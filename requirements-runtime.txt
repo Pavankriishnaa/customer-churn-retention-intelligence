@@ -1,0 +1,18 @@
+-c requirements-dashboard.txt
+fastapi
+uvicorn
+mlflow-skinny
+sqlalchemy
+alembic
+imbalanced-learn
+scikit-learn
+joblib
+numpy
+scipy
+pandas
+threadpoolctl
+xgboost
+streamlit
+plotly
+requests
+

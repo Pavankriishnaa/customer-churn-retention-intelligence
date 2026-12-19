@@ -1,0 +1,4 @@
+contract,accounts,departures,churn_pct,monthly_billed,departed_monthly,departed_cumulative
+Month-to-month,3086,1323,42.871,204007.15,95786.1,1536786.9
+One year,1192,132,11.0738,77448.6,11423.95,557700.3
+Two year,1356,40,2.9499,83513.7,3364.9,213154.15

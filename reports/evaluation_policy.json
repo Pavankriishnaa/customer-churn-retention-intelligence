@@ -1,0 +1,13 @@
+{
+  "spec": {
+    "model": "XGBoost",
+    "features": "expanded",
+    "strategy": "standard",
+    "setting": "max_depth=4"
+  },
+  "threshold": 0.23,
+  "fn_cost": 3,
+  "fp_cost": 1,
+  "seed": 42,
+  "rule": "Phase 7 mean AP then ROC-AUC"
+}

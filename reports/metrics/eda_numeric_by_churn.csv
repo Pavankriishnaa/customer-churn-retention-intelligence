@@ -1,0 +1,5 @@
+,tenure,tenure,tenure,tenure,tenure,tenure,tenure,tenure,MonthlyCharges,MonthlyCharges,MonthlyCharges,MonthlyCharges,MonthlyCharges,MonthlyCharges,MonthlyCharges,MonthlyCharges,TotalCharges,TotalCharges,TotalCharges,TotalCharges,TotalCharges,TotalCharges,TotalCharges,TotalCharges
+,count,mean,std,min,25%,50%,75%,max,count,mean,std,min,25%,50%,75%,max,count,mean,std,min,25%,50%,75%,max
+Churn,,,,,,,,,,,,,,,,,,,,,,,,
+No,4139.0,37.75066441169365,24.159034294758325,0.0,15.0,38.0,61.0,72.0,4139.0,61.46279294515583,31.213000136233042,18.25,25.1,64.5,88.95,118.65,4130.0,2585.7435956416466,2351.686338915972,18.85,576.6625,1718.65,4321.725,8670.1
+Yes,1495.0,18.17391304347826,19.705882598225095,1.0,2.0,10.0,29.5,72.0,1495.0,73.96317725752507,24.882007235650917,18.85,55.45,79.35,94.2,118.35,1495.0,1543.5728093645484,1907.183928896046,18.85,131.925,703.55,2349.8500000000004,8684.8
