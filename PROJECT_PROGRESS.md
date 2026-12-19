@@ -617,3 +617,9 @@ Deployed the [public portfolio dashboard](https://pavankriishnaa-churn-intellige
 - Updated display labels across prediction, analysis and explanation views. Added regression coverage for readable choices and the original request schema. Model, cutoff, API and CSV contracts are unchanged.
 - Local pytest passed 80 tests and 43 subtests with four SHAP and SQLAlchemy dependency warnings. Local Chrome exercised all ten standalone sections and 13 downloads including a filtered export. The default prediction was 58.63%, all ten batch risk bands matched the historical sample and pilot after-cost output rounded to 187.24.
 - Local changes await approval. No push, settings change or redeployment. Hosted CI has not evaluated this revision.
+
+## Recruiter-facing release on main
+
+- Published ea3dc53 and confirmed GitHub About matches the approved description, dashboard URL and 12 topics.
+- [GitHub Actions run 50474206542](https://github.com/Pavankriishnaa/customer-churn-retention-intelligence/actions/runs/50474206542) passed release recreation, regression tests, Compose startup, both services and internal routing.
+- Anonymous Chrome sessions accessed all ten hosted sections, scored the default example at 58.63% and downloaded prediction.csv. Initial checks still showed the previous field names. Verify the rollout separately from service availability by checking for the Senior citizen and Paperless billing labels.
