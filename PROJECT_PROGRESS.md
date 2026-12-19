@@ -1,4 +1,4 @@
-# Phase 1 complete · 18 December 2026
+# Phase 1 complete · 
 
 Verified local Git root, Python 3.11.15 environment, pandas 3.1.2, Notebook 7.7.0 and 93 compatible packages. Created README.md, requirements.txt, .gitignore, docs/data_dictionary.md, notebooks/01_data_understanding.ipynb, src/__init__.py and directory placeholders. Later modules are deferred to their phases.
 
@@ -27,7 +27,7 @@ Verified local Git root, Python 3.11.15 environment, pandas 3.1.2, Notebook 7.7.
 2. Use a whitespace mask and inspect tenure for the matching rows.
 3. Compare describe() with describe(include="all") and explain which statistics apply to strings.
 
-## Independent Phase 1 review · 18 December 2026
+## Independent Phase 1 review ·            
 
 **Passed for the supplied snapshot.** This verifies local reproducibility with the installed environment. A fresh install on another machine and independent authentication of the Kaggle source were outside this check.
 
@@ -386,7 +386,7 @@ Refitted the frozen XGBoost candidate on development only. Phase 8 holdout metri
 
 Phase 10 retention intelligence awaits explicit approval. Phases 10–15 remain pending.
 
-## Phase 9 review completed · 18 December 2026
+## Phase 9 review completed ·            
 
 Checked all Phase 9 roadmap items against src/explainability.py, reports/explainability.md, the notebook, six CSVs and three rendered SHAP figures. No missing Phase 9 deliverables or evidence of leakage found. Both pipelines fit only the 5,634 development rows. The 1,409 disjoint evaluation accounts are for diagnostics only. The Phase 8 metrics reproduced at the locked 0.23 cutoff. No retuning or new independent performance claim.
 
@@ -398,7 +398,7 @@ Checked all Phase 9 roadmap items against src/explainability.py, reports/explain
 
 Phase 9 reviewed. Stopped before Phase 10 pending approval.
 
-## Phase 10 completed · 18 December 2026
+## Phase 10 completed ·            
 
 After approval, implemented src/business_analytics.py and tests/test_business_analytics.py. Created notebooks/08_business_insights.ipynb using the roadmap filename, reports/retention_intelligence.md, reports/metrics/retention_bands.csv and reports/metrics/retention_scenarios.csv. Customer-level data/processed/retention_scores.csv is Git-ignored, verified with git check-ignore.
 
@@ -422,7 +422,7 @@ Ran python -m src.business_analytics and verified all three CSV SHA-256 hashes w
 
 Review complete. No blockers. Phase 11 awaits explicit approval.
 
-## Phase 11 completed · 18 December 2026
+## Phase 11 completed ·            
 
 After approval, added src/mlops.py, src/monitoring.py, config/mlops.json, requirements-mlops.txt, tests/test_mlops.py and reports/mlops.md. The initial sandbox DNS error was resolved by approved installation of mlflow-skinny, SQLAlchemy and Alembic with the previous environment constrained. uv pip freeze captured the environment and uv pip check verified 156 packages.
 
@@ -432,7 +432,7 @@ Ran python -m unittest discover -s tests. All 58 passed including tracking, arti
 
 No blockers. Phase 11 awaits review. Phases 12–15 remain pending approval.
 
-## Phase 11 review completed · 18 December 2026
+## Phase 11 review completed ·            
 
 Reviewed the MLflow SQLite store, both releases, saved preprocessing and prediction pipelines, configuration, monitoring design, source artifacts and test coverage. No missing Phase 11 deliverables or evidence of training leakage found. Both the estimator and reference distributions use development data only. Historical evaluation is a reproducibility check, without retuning or a future stability claim.
 
@@ -514,7 +514,7 @@ Ran python -m unittest discover -s tests (76 passed). A separate Python document
 
 All 15 phases implemented. Phase 15 awaits user review and approval. Prior limits remain open for Docker runtime, hosted CI, cloud execution, prospective model validation and measured retention impact. No external publication, outreach or deployment performed.
 
-## Phase 15 review · 19 December 2026
+## Phase 15 review ·            
 
 Reviewed the README, architecture, workflow, dictionary, technical and business reports, model card, three resume bullets and 38 interview answers against the roadmap and project evidence. Corrected the resume wording because Streamlit directly calls three of the six API routes. Clarified the distinction between historical scoring and the saved serving release, separated reserved predictors from labels in the workflow and specified that the top 100 come from the 655 flagged accounts. Revised the interview script to describe five-fold validation, zero recorded tenure and a separate subgroup error audit. The revised script has 259 words.
 
@@ -522,7 +522,7 @@ Rendered both Mermaid diagrams locally in Chrome, visually inspected them and sa
 
 Reran python -m unittest discover -s tests (76 passed in 19.484 seconds). Existing nonfatal Streamlit and SQLAlchemy warnings persisted. No training, model, application or deployment changes. No missing Phase 15 deliverables found. Hosted GitHub rendering, Docker execution, hosted CI, cloud deployment and prospective intervention outcomes remain unverified. Review complete. Awaiting explicit user approval.
 
-## Final end-to-end review · 19 December 2026
+## Final end-to-end review ·            
 
 Phase 15 approved. See [the full roadmap audit](reports/final_review.md) for the 15-phase evidence table, project structure and remaining verification boundaries.
 
@@ -535,7 +535,7 @@ Phase 15 approved. See [the full roadmap audit](reports/final_review.md) for the
 
 All 15 phases reviewed. Local implementation checks complete. No additional phase started.
 
-## Phase 14 follow-up · Deployment preflight · 19 December 2026
+## Phase 14 follow-up · Deployment preflight ·            
 
 The final audit was approved. Only the outstanding deployment work has been reopened.
 
@@ -544,7 +544,7 @@ The final audit was approved. Only the outstanding deployment work has been reop
 - No Git remote or first commit exists. Checked 160 candidate files against common GitHub token, AWS access key and private key patterns with no matches. This limited scan does not guarantee absence of secrets. Hosted Actions requires a repository and authenticated push.
 - No remote host selected or provisioned. Keep the API and dashboard bound to loopback. See the [deployment steps](docs/deployment.md) for container verification and private SSH access.
 
-## Phase 14 · Step 1 complete · 19 December 2026
+## Phase 14 · Step 1 complete ·            
 
 - Installed Ubuntu packages for Docker Engine 29.1.3, Buildx 0.30.1 and Compose 2.40.3 in WSL2. Docker service enabled. Compose configuration passed. Canceled the original build after 226 seconds scanning the Windows context. Built the shared telco-retention:local image from the same Dockerfile with only its required files in Ubuntu. The image dependency check passed. See [WSL2 instructions](docs/deployment.md#windows-project-on-ubuntu-wsl2).
 - Both services initially became healthy, then exited with status 255 after the WSL session closed. Windows connections failed. Repeated Compose startup with Ubuntu kept open and confirmed both services healthy through testing. Keep an Ubuntu terminal open during local use.
@@ -553,11 +553,11 @@ The final audit was approved. Only the outstanding deployment work has been reop
 - Docker inspection confirmed both ran as UID 10001 with read-only root filesystems and read-only bind mounts. Ports 8000 and 8501 bound to loopback only. Compose down removed both containers and the project network. The image remains available locally.
 - Step 2 awaits explicit approval. No GitHub or cloud changes.
 
-## Production readiness audit · Stage 1 · 19 December 2026
+## Production readiness audit · Stage 1 ·            
 
 Docker verification completed. See [audit and release blockers](FINAL_PROJECT_AUDIT.md). Full local regression passed 76 tests and 43 subtests. Rebuilt the hardened image and verified six routes, all 1,409 historical decisions and ten dashboard sections. Stopped the stack. Trivy reported two Critical and 75 High package findings remaining. External release on hold. Awaiting approval for Stage 2. Nothing published or deployed externally.
 
-## Stage 2 · GitHub preparation · 19 December 2026
+## Stage 2 · GitHub preparation ·            
 
 Local origin configured for the supplied repository. Read-only Git queries returned no refs. No local commit, push, hosted CI or deployment. See [Stage 2 findings](FINAL_PROJECT_AUDIT.md#stage-2--repository-audit). Hardened ignore rules, normalized text checkout, pinned the data source and workflow actions, expanded CI integration checks, corrected README and interview guidance. Offline candidate secret scan and actionlint passed. Two isolated source exports rebuilt the data and MLflow release using the existing environment and passed 76 tests plus 43 subtests each. Active release unchanged. Confirm visibility and rights before public release. Waiting for approval before publication. Stage 3 has not started.
 
@@ -566,7 +566,7 @@ Local origin configured for the supplied repository. Read-only Git queries retur
 Verified the clean Stage 2 export with native FastAPI and Streamlit. All six API routes passed, 1,409 probabilities matched exactly, and Chrome exercised ten sections and 13 downloads. Updated both launch guides to bypass the first-run Streamlit prompt. Both services were left on loopback for review. No commit, push or cloud activity.
 
 
-## GitHub publication and hosted CI · 19 December 2026
+## GitHub publication and hosted CI ·            
 
 After explicit approval, published 165 reviewed files to the existing public [repository](https://github.com/Pavankriishnaa/customer-churn-retention-intelligence) on main. Verified the remote SHA matched initial commit f70b2823747a3842b3be67c8f7f3d2a92adf7c17.
 
